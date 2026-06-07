@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Item Management</title>
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+<body>
+
+<h2>Add Item</h2>
+
+<form th:action="@{/save}"
+      th:object="${itemRequest}"
+      method="post">
+
+    <label>Item Name</label>
+
+    <input type="text"
+           th:field="*{itemName}">
+
+    <span th:if="${#fields.hasErrors('itemName')}"
+          th:errors="*{itemName}">
+    </span>
+
+    <br><br>
+
+
+
+    <label>Item Type</label>
+
+    <select name="itemTypeId" required>
+        <option value="">Select Type</option>
+        <option value="1">Electronics</option>
+        <option value="2">Furniture</option>
+        <option value="3">Clothing</option>
+        <option value="4">Books</option>
+        <option value="5">Sports</option>
+
+        <option th:each="type : ${itemTypes}"
+                th:value="${type.id}"
+                th:text="${type.typeName}">
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>Purchase Date</label>
+
+    <input type="date"
+           th:field="*{purchaseDate}">
+
+    <br><br>
+
+    <label>
+
+        <input type="checkbox"
+               th:field="*{stockAvailable}">
+
+        In Stock
+
+    </label>
+
+    <br><br>
+
+    <button type="submit">
+        Submit
+    </button>
+
+</form>
+
+<hr>
+
+<h2>Item Details</h2>
+
+<table>
+
+    <thead>
+
+    <tr>
+        <th>ID</th>
+        <th>Item Name</th>
+        <th>Type</th>
+        <th>Purchase Date</th>
+        <th>Stock</th>
+        <th>Actions</th>
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    <tr th:each="item : ${items}">
+
+        <td th:text="${item.id}"></td>
+
+        <td th:text="${item.itemName}"></td>
+
+        <td th:text="${item.itemType.typeName}"></td>
+
+        <td th:text="${item.purchase.purchaseDate}"></td>
+
+        <td th:text="${item.stockAvailable ?
+                      'Available' :
+                      'Not Available'}">
+        </td>
+
+        <td>
+
+            <a th:href="@{/edit/{id}(id=${item.id})}">
+                Edit
+            </a>
+
+            |
+
+            <a th:href="@{/delete/{id}(id=${item.id})}">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    </tbody>
+
+</table>
+
+</body>
+</html>
